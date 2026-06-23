@@ -1,0 +1,21 @@
+{
+  "name": "modo-mega-brain",
+  "displayName": "Modo Mega Brain",
+  "description": "Faz o Claude Code atuar como engenheiro sênior pragmático, crítico e orientado a qualidade: lê antes de alterar, evita overengineering, prioriza segurança, testes e manutenção.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Leonardo Matheus",
+    "url": "https://github.com/leonardomatheus"
+  },
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "senior-engineer",
+    "code-review",
+    "debugging",
+    "architecture",
+    "productivity",
+    "quality"
+  ],
+  "hooks": "./hooks/hooks.json"
+}

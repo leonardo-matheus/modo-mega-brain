@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+/**
+ * Instala o alias /megabrain em ~/.claude/commands/megabrain.md
+ * para que o comando possa ser usado sem namespace.
+ *
+ * Uso: node bin/install-megabrain-alias
+ */
+
+const fs = require("fs");
+const path = require("path");
+const os = require("os");
+
+const COMMANDS_DIR = path.join(os.homedir(), ".claude", "commands");
+const ALIAS_FILE = path.join(COMMANDS_DIR, "megabrain.md");
+const BACKUP_FILE = path.join(COMMANDS_DIR, "megabrain.md.bak");
+
+const ALIAS_CONTENT = `---
+description: "Modo Mega Brain — engenheiro sênior pragmático. Use: on | off | review | debug | architect | explain | help"
+argument-hint: "[on|off|review|debug|architect|explain|help]"
+---
+
+Alias para o plugin Modo Mega Brain. O argumento passado é: $ARGUMENTS
+
+Interprete $ARGUMENTS e delegue para a skill \`modo-mega-brain:megabrain\` se disponível.
+Caso contrário, siga as instruções abaixo diretamente.
+
+Se $ARGUMENTS for vazio ou "help": exiba a ajuda com todos os comandos disponíveis.
+Se $ARGUMENTS for "on": ative o Modo Mega Brain (grave \`{"active":true}\` em ~/.config/modo-mega-brain/config.json).
+Se $ARGUMENTS for "off": desative o Modo Mega Brain (grave \`{"active":false}\`).
+Se $ARGUMENTS for "review": execute revisão sênior do diff atual (git diff HEAD).
+Se $ARGUMENTS for "debug": entre em modo investigação de causa raiz.
+Se $ARGUMENTS for "architect": entre em modo arquitetura com opções e trade-offs.
+Se $ARGUMENTS for "explain": explique o contexto atual como sênior para sênior.
+
+Para detalhes completos de cada modo, consulte o plugin em modo-mega-brain/commands/megabrain.md.
+`;
+
+// Garantir que o diretório existe
+if (!fs.existsSync(COMMANDS_DIR)) {
+  fs.mkdirSync(COMMANDS_DIR, { recursive: true });
+  console.log(`Diretório criado: ${COMMANDS_DIR}`);
+}
+
+// Backup se já existir
+if (fs.existsSync(ALIAS_FILE)) {
+  fs.copyFileSync(ALIAS_FILE, BACKUP_FILE);
+  console.log(`Backup criado: ${BACKUP_FILE}`);
+}
+
+fs.writeFileSync(ALIAS_FILE, ALIAS_CONTENT, "utf8");
+
+console.log(`\nAlias instalado: ${ALIAS_FILE}`);
+console.log("\nAgora você pode usar:");
+console.log("  /megabrain");
+console.log("  /megabrain on");
+console.log("  /megabrain review");
+console.log("  /megabrain debug");
+console.log("  /megabrain architect");
+console.log("  /megabrain explain");
+console.log("  /megabrain off");
+console.log("  /megabrain help");
+console.log("\nPara desinstalar, apague:", ALIAS_FILE);
+if (fs.existsSync(BACKUP_FILE)) {
+  console.log("Para restaurar o anterior:", `mv ${BACKUP_FILE} ${ALIAS_FILE}`);
+}
